@@ -27,11 +27,11 @@ export class FilterPipe implements PipeTransform {
     // }
     if(inputControlValue && categoryValue){
       // console.log(true)
-      value = value.filter(ele => ele.pName.toLocaleLowerCase().includes(inputControlValue) && ele.category.toLocaleLowerCase() === categoryValue.toLocaleLowerCase())
+      value = value.filter(ele => ele.name.toLocaleLowerCase().includes(inputControlValue) && ele.category.toLocaleLowerCase() === categoryValue.toLocaleLowerCase())
       return value
     }
 
-    value = value.filter(ele => ele.pName.toLocaleLowerCase().includes(`${ inputControlValue }`))
+    value = value.filter(ele => ele.name.toLocaleLowerCase().includes(`${ inputControlValue }`))
     return value
 
    

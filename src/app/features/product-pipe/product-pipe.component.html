@@ -29,22 +29,56 @@
     <div class="row">
         <div class="col-md-4 mt-3" *ngFor="let product of products | filter : inputControlValue : selectedCategory">
             <div class="card h-100">
-                <div class="card-header bg-warning d-flex justify-content-between">
+                <!-- <div class="card-header bg-warning d-flex justify-content-between">
 
-                    <div> {{product.pName}} </div>
+                    <div> {{product.name}} </div>
                     <div class="badge p-2 bg-secondary text-white"> {{product.category}} </div>
+                </div> -->
+                <div class="card-body ">
+                    <img [src]="product.images" [alt]="product.name">
+                    <div class="d-flex justify-content-between" style="margin-top: 10px;">
+                        <div>
+                            <div>
+                                <strong>
+                                    {{product.name}}
+
+                                </strong>
+                                <span class="badge ml-2 mb-1" [ngClass]="{
+                            'badge-danger' : product.rating < 2,
+                            'badge-warning' : product.rating >= 2 && product.rating <= 3,
+                            'badge-success' : product.rating >= 3
+                        }">
+                                    {{product.rating}}
+                                </span>
+                            </div>
+                        </div>
+                        <div class=" badge badge-secondary p-2" style="color: rgb(222, 241, 19) ; font-size: 12px;">
+                            {{product.category}}
+                        </div>
+
+                    </div>
+                    <div style="font-size: 13px;">
+                        {{product.sub_category}}
+                        <span style="color: green;">( {{product.brand}} )</span>
+                    </div>
+                    <span  style="font-size: 10px;">
+                        Available colors : 
+                        <span *ngFor="let color of product.colors">
+                            {{color}}
+                        </span>
+                    </span>
+                    <div style="text-decoration: line-through; color: red; font-size: 12px;">
+                        {{product.original_price | currency : 'INR'}}
+                    </div>
+                    <div style="font-size: 12px; color: green;">
+                        {{product.price | currency : 'INR'}} (-{{product.discount_percentage}}%)
+                    </div>
+                    <div style="font-size: 12px; color: tomato;">
+                       Hurry up!!! Only {{product.stock}} in stock
+                    </div>
+
                 </div>
-                <div class="card-body">
-                    <img [src]="product.path" [alt]="product.pName">
-                </div>
-                <div class="card-footer d-flex justify-content-between">
-                    <button mat-raised-button mat-mini-fab color="primary">
-                        <mat-icon>edit</mat-icon>
-                    </button>
-                    <button mat-raised-button mat-mini-fab color="warn">
-                        <mat-icon>delete</mat-icon>
-                    </button>
-                </div>
+
             </div>
         </div>
     </div>
