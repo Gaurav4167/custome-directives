@@ -13,7 +13,7 @@
                             <label for="category"><b>Select Category</b></label>
                             <select (change)="onSelectCategory($event)" #selectRef class="" class="form-control" name=""
                                 id="category">
-                                <option value=''>Select Category</option>
+                                <option value='All'>Select Category</option>
                                 <option [value]="category" *ngFor="let category of categories"> {{category}} </option>
                             </select>
                         </div>
