@@ -8,6 +8,11 @@ import { LowercaseDirective } from './core/directives/lowercase/lowercase.direct
 import { UppercaseDirective } from './core/directives/uppercase/uppercase.directive';
 import { AdharNumberDirective } from './core/directives/adharNumber/adhar-number.directive';
 import { CreditCardNumberDirective } from './core/directives/creditCard/credit-card-number.directive';
+import { FilterPipe } from './core/pipes/filter/filter.pipe';
+import { ProductPipeComponent } from './features/product-pipe/product-pipe.component';
+
+import {MatIconModule} from '@angular/material/icon'
+import {MatButtonModule} from '@angular/material/button'
 
 @NgModule({
   declarations: [
@@ -16,11 +21,15 @@ import { CreditCardNumberDirective } from './core/directives/creditCard/credit-c
     LowercaseDirective,
     UppercaseDirective,
     AdharNumberDirective,
-    CreditCardNumberDirective
+    CreditCardNumberDirective,
+    FilterPipe,
+    ProductPipeComponent
   ],
   imports: [
     BrowserModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    MatIconModule,
+    MatButtonModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,0 +1,51 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card">
+                <div class="card-body p-2">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="product"><b>Search Product</b></label>
+                            <input class="" (keyup)="onSearch($event)" id="product" class="form-control" type="text">
+
+                        </div>
+                        <div class="col-md-4">
+                            <label for="category"><b>Select Category</b></label>
+                            <select (change)="onSelectCategory($event)" #selectRef class="" class="form-control" name=""
+                                id="category">
+                                <option value=''>Select Category</option>
+                                <option [value]="category" *ngFor="let category of categories"> {{category}} </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-4 mt-3" *ngFor="let product of products | filter : inputControlValue : selectedCategory">
+            <div class="card h-100">
+                <div class="card-header bg-warning d-flex justify-content-between">
+
+                    <div> {{product.pName}} </div>
+                    <div class="badge p-2 bg-secondary text-white"> {{product.category}} </div>
+                </div>
+                <div class="card-body">
+                    <img [src]="product.path" [alt]="product.pName">
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button mat-raised-button mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-raised-button mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
