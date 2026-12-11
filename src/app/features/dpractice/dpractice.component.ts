@@ -11,5 +11,10 @@ export class DPracticeComponent implements OnInit {
 
   ngOnInit(): void {
   }
+   num !:string 
+
+  onEnterAadhr(eve : Event){
+    this.num = (eve.target as HTMLInputElement).value.replace(/[^0-9]/g, '')
+  }
 
 }

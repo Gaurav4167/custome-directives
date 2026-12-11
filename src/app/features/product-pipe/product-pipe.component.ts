@@ -18,7 +18,7 @@ export class ProductPipeComponent implements OnInit {
 
 
   onSearch(eve : Event){
-    let inputValue : string = (eve.target as HTMLInputElement).value
+    let inputValue : string = (eve.target as HTMLInputElement).value.toLowerCase()
     this.inputControlValue = inputValue
   }
   products : Iproduct[] = this._productService.fetchProduct()

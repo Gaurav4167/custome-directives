@@ -1,0 +1,130 @@
+<!-- Simple Form -->
+
+<h3 class="text-center p-3 mt-5" style="background-color: rgb(0, 170, 255); color: rgb(0, 0, 0);"><b>Template Driven
+        Form</b></h3>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card alert alert-info">
+                <div class="card-body">
+                    <h3 class="text-center" style="color: blue; font-size: 25px; margin-top: 10px;"><b>Add Student</b>
+                    </h3>
+
+                    <form #formRef="ngForm">
+                        <div class="form-group">
+                            <label for="name"><b>Enter Your Name</b></label>
+                            <input minlength="5" name="name" #userName="ngModel" ngModel id="name" class="form-control"
+                                type="text" required>
+
+                            <strong *ngIf="userName.touched && userName.hasError('required')"
+                                class="text-danger">Username is required</strong>
+                            <strong *ngIf="userName.dirty && userName.hasError('minlength')">Username must be
+                                greaterthan 5 characters</strong>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label class="mt-3" for="email"><b>Email</b></label>
+                            <input name="email" minlength="5" ngModel #email="ngModel"
+                                pattern="[a-zA-Z0-9_]+@[a-zA-Z]+\.[a-zA-Z]{2,}" id="email" class="form-control"
+                                type="email" required>
+
+                            <strong *ngIf="email.touched && email.hasError('required')" class="text-danger">Email is
+                                required</strong>
+                            <strong *ngIf="email.dirty && email.hasError('pattern')" class="text-danger">Please enter
+                                correct email </strong>
+                            <!-- <strong *ngIf="email.dirty && email.hasError('minlength')"> Length must be more than 5 characters </strong> -->
+                        </div>
+
+                        <button class="mt-3" (click)="onChecked($event)" class="w-100" mat-raised-button
+                            color="primary"> Submit </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="text-center p-3 mt-5" style="background-color: rgb(0, 110, 255); color: aliceblue;"><b>Template Driven Form (Using
+        Material)</b></h3>
+<!-- Mat Material Form -->
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card" style="background-color: rgb(193, 243, 243);">
+                <div class="card-body">
+                    <h3 class="text-center" style="color: blue; font-size: 25px; margin-top: 10px;"><b>Add Student</b>
+                    </h3>
+
+                    <form #formref="ngForm" (ngSubmit)="onSubmit()">
+
+                        <mat-form-field class="w-100">
+                            <mat-label for="fullName">Enter your name</mat-label>
+                            <input class="form-control" id="fullName" matInput type="text" pattern="^[a-zA-Z ]+$"
+                                minlength="8" required name="fullName" ngModel #fullName="ngModel">
+
+                            <mat-error *ngIf="fullName.touched && fullName.hasError('required')">Please enter
+                                username</mat-error>
+                            <mat-error *ngIf="fullName.hasError('minlength')">Username has a minimum 8
+                                characters</mat-error>
+                            <mat-error *ngIf="fullName.hasError('pattern')">Please enter valid username</mat-error>
+
+                        </mat-form-field>
+
+                        <!-- <mat-form-field class="w-100 mt-3">
+                            <mat-label for="email">Email</mat-label>
+                            <input matInput class="form-control" id="email" type="text"
+                                pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" name="email" ngModel required
+                                #email="ngModel">
+
+                            <div *ngIf="email.hasError('required') && email.touched">Please enter Email </div>
+                            <mat-error *ngIf="email.touched && email.hasError('required')">Email is required</mat-error>
+                            <mat-error *ngIf="email.hasError('required')">Please enter Email </mat-error>
+                            <mat-error *ngIf="email.hasError('pattern')">
+                                Please enter valid Email
+                            </mat-error>
+
+                        </mat-form-field> -->
+
+                        <mat-form-field class="w-100 mt-2">
+                            <mat-label>Email</mat-label>
+                            <input matInput type="email" placeholder="Enter Email" name="email" ngModel required
+                                id="email" #email1="ngModel" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+                            <mat-icon matSuffix>email</mat-icon>
+                            <mat-error *ngIf="email1.errors?.['required']">Email is Required</mat-error>
+                            <!-- <mat-error *ngIf="email.hasError('email')">Please Enter Valid Email</mat-error> -->
+                            <mat-error *ngIf="email1.errors?.['pattern']"> Please Enter Valid
+                                email</mat-error>
+                        </mat-form-field>
+ 
+                        <mat-form-field class="w-100 mt-2">
+                            <mat-label>Mobile No</mat-label>
+                            <input matInput type="number" name="contact" ngModel #contact="ngModel" required
+                                maxlength="10" pattern="^[6-9][0-9]{9}$">
+
+                            <mat-error *ngIf="contact.errors?.['required']">Please enter your mobile number</mat-error>
+                            <mat-error *ngIf="contact.errors?.['pattern']">Invalid mobile number </mat-error>
+                            <!-- <mat-error *ngIf="contact.errors?.['maxlength']">Provide correct number</mat-error> -->
+                        </mat-form-field>
+
+                        <mat-radio-group name="gender" ngModel #gender="ngModel" color="primary" required>
+                            <div class="mb-1 mt-2"><b>Gender</b></div>
+                            <mat-radio-button class="" style="font-size: 12px; margin: 0;" value="Male">Male</mat-radio-button>
+                            <mat-radio-button class="ml-3" style="font-size: 12px; margin: 0;" value="Female">Female</mat-radio-button>
+                            <mat-radio-button class="ml-3" style="font-size: 12px; margin: 0;" value="Other">Other</mat-radio-button>
+
+                            <!-- <mat-error *ngIf="gender.errors?.['required']" style="font-size: 12px;">Please select gender </mat-error> -->
+                        </mat-radio-group>
+
+                        <mat-checkbox class="w-100 mt-3" name="checkbox" ngModel #subscribe="ngModel" color="primary"
+                            [ngClass]="subscribe.value ? 'text-success' : 'text-danger'"> Subscribe us? </mat-checkbox>
+
+                        <button mat-raised-button color="primary" class="mt-2">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

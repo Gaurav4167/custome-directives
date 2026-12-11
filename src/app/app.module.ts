@@ -11,8 +11,19 @@ import { CreditCardNumberDirective } from './core/directives/creditCard/credit-c
 import { FilterPipe } from './core/pipes/filter/filter.pipe';
 import { ProductPipeComponent } from './features/product-pipe/product-pipe.component';
 
-import {MatIconModule} from '@angular/material/icon'
-import {MatButtonModule} from '@angular/material/button'
+import { MatIconModule } from '@angular/material/icon'
+import { MatButtonModule } from '@angular/material/button';
+import { TemplateDrivenFormComponent } from './features/template-driven-form/template-driven-form.component';
+import { FormsModule } from '@angular/forms';
+
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatCheckboxModule } from '@angular/material/checkbox'
+// import {MatButtonModule} from '@angular/material/button'
+
+
 
 @NgModule({
   declarations: [
@@ -22,14 +33,24 @@ import {MatButtonModule} from '@angular/material/button'
     UppercaseDirective,
     AdharNumberDirective,
     CreditCardNumberDirective,
+
     FilterPipe,
-    ProductPipeComponent
+    ProductPipeComponent,
+    TemplateDrivenFormComponent
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     MatIconModule,
-    MatButtonModule
+    MatButtonModule,
+    MatFormFieldModule,
+    MatRadioModule,
+    MatCheckboxModule,
+    MatInputModule,
+    MatSelectModule,
+    FormsModule,
+    // MatFormFieldModule
+
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -8,14 +8,14 @@
     <div class="card shadow mt-3">
         <div class="card-body">
             <label for="adhar"><b>Enter Adhar Id </b></label>
-            <input appAdharNumber class="form-control" id="adhar" type="text" inputmode="numeric">
+            <input (keyup)="onEnterAadhr($event)" appAdharNumber class="form-control" id="adhar" type="text" inputmode="numeric">
         </div>
     </div>
 
-    <div class="caruhj-+++++++++++++++++++++++++++++++++++++++++++md shadow mt-3">
+    <div class="card shadow mt-3">
         <div class="card-body">
             <label  for="careditCard" class=""><b>Enter Credit Card Num.</b></label>
-            <input appCreditCardNumber class="form-control" id="careditCard" type="text" inputmode="numeric">
+            <input appCreditCardNumber class="form-control" id="careditCard" type="text" ngModele="num" inputmode="numeric">
         </div>
     </div>
 

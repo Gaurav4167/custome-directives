@@ -34,7 +34,6 @@ export class FilterPipe implements PipeTransform {
     value = value.filter(ele => ele.name.toLocaleLowerCase().includes(`${ inputControlValue }`))
     return value
 
-   
   }
 
 }
